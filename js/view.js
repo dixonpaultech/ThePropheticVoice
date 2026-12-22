@@ -79,14 +79,21 @@ class Quote {
         quoteTopic.className = "quoteTopic";
         quoteTopic.textContent = this.topic;
         
+        const quoteMark = document.createElement("div");
+        quoteMark.className = "quoteMark";
+        quoteMark.textContent = "“";
+
         quoteInfo.appendChild(quoteDate);
         quoteInfo.appendChild(quoteSpeaker);
         quoteInfo.appendChild(quotePosition);
 
-        quoteDiv.appendChild(quoteTitle);
-        quoteDiv.appendChild(quoteInfo);
+        // Matches your DevTools mockup hierarchy
+        quoteDiv.appendChild(quoteMark);
         quoteDiv.appendChild(quoteText);
+        quoteDiv.appendChild(quoteInfo);
+        quoteDiv.appendChild(quoteTitle);
         quoteDiv.appendChild(quoteTopic);
+
         quoteDiv.addEventListener("click", () => {
             this.showModal();
         });
@@ -574,9 +581,110 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
 
-        filterBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('mobileHidden')
-        })
+        // --- MENU MORPH, THEME, AUTH & DRAWER LOGIC ---
+        const mainNavBar = document.getElementById("mainNavBar");
+        const drawerWrapper = document.getElementById("drawerWrapper");
+        const menuTrigger = document.getElementById("userMenuTrigger");
+        const menuDropdown = document.getElementById("userMenuDropdown");
+
+        // 1. Hamburger Morph & Spatial Dropdown
+        if (menuTrigger && menuDropdown) {
+            menuTrigger.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = menuDropdown.classList.toggle("open");
+                menuTrigger.classList.toggle("is-active", isOpen);
+                menuTrigger.setAttribute("aria-expanded", isOpen);
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!menuDropdown.contains(e.target) && !menuTrigger.contains(e.target)) {
+                    menuDropdown.classList.remove("open");
+                    menuTrigger.classList.remove("is-active");
+                    menuTrigger.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        // 2. Topics Bookmark Drawer (Desktop Sideways + Mobile Pull-Down)
+        if (filterBtn && drawerWrapper && sidebar && mainNavBar) {
+            filterBtn.addEventListener("click", () => {
+                const isCollapsed = drawerWrapper.classList.toggle("collapsed");
+                sidebar.classList.toggle("mobileHidden", isCollapsed);
+                mainNavBar.classList.toggle("sidebar-open", !isCollapsed);
+                filterBtn.setAttribute("aria-expanded", !isCollapsed);
+            });
+        }
+
+        // 3. Light / Dark Mode Switch
+        const savedTheme = localStorage.getItem("tpv-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const themeToggleLabel = document.getElementById("themeToggleLabel");
+        const themeToggleIcon = document.getElementById("themeToggleIcon");
+
+        function syncThemeLabel(theme) {
+            if (!themeToggleLabel || !themeToggleIcon) return;
+            themeToggleLabel.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+            themeToggleIcon.textContent = theme === "dark" ? "☀️" : "🌙";
+        }
+        syncThemeLabel(savedTheme);
+
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                localStorage.setItem("tpv-theme", next);
+                syncThemeLabel(next);
+            });
+        }
+
+        // 4. Sign In / Sign Out Button in Menu
+        const authActionBtn = document.getElementById("authActionBtn");
+        const authActionLabel = document.getElementById("authActionLabel");
+        const authActionIcon = document.getElementById("authActionIcon");
+
+        if (authActionBtn) {
+            if (session && session.user) {
+                authActionLabel.textContent = "Sign Out";
+                authActionIcon.textContent = "↪";
+                authActionBtn.classList.add("danger-item");
+                authActionBtn.addEventListener("click", async () => {
+                    await supabaseClient.auth.signOut();
+                    window.location.href = "index.html";
+                });
+            } else {
+                authActionLabel.textContent = "Sign In";
+                authActionIcon.textContent = "🔑";
+                authActionBtn.addEventListener("click", () => {
+                    menuDropdown.classList.remove("open");
+                    menuTrigger.classList.remove("is-active");
+                    logInDestination = "view.html";
+                    logInDiv.classList.remove("hidden");
+                });
+            }
+        }
+
+        // 5. Segmented Pill Label Clicks
+        const segDoctrine = document.getElementById("segDoctrine");
+        const segInvitations = document.getElementById("segInvitations");
+        if (segDoctrine && segInvitations && doctrineToggle) {
+            segDoctrine.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (doctrineToggle.checked) {
+                    doctrineToggle.checked = false;
+                    doctrineToggle.dispatchEvent(new Event("change"));
+                }
+            });
+            segInvitations.addEventListener("click", (e) => {
+                e.preventDefault();
+                if (!doctrineToggle.checked) {
+                    doctrineToggle.checked = true;
+                    doctrineToggle.dispatchEvent(new Event("change"));
+                }
+            });
+        }
+
 
         homeButton.addEventListener("click", async(e) => {
             logInDestination = "index.html";

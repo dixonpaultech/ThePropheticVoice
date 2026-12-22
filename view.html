@@ -9,23 +9,56 @@
     <title>THE PROPHETIC VOICE</title>
 </head>
 <body>
-    <div class="navBar">
-        <h1 class="title">THE PROPHETIC VOICE</h1>
-        <div class="toggleDiv">
-            <div id="doctrineOrInvitation">DOCTRINE</div>
-            <input type="checkbox" id="doctrineToggle" class="toggle-checkbox">
-                <label for="doctrineToggle" class="toggle-label">
-                <div class="toggle-knob"></div>
-            </label>
+    <nav class="navBar" id="mainNavBar">
+        <div class="nav-inner">
+            <h1 class="title">The Prophetic Voice</h1>
+
+            <div class="toggleDiv">
+                <input type="checkbox" id="doctrineToggle" class="toggle-checkbox">
+                <label for="doctrineToggle" class="segmented-pill">
+                    <span class="pill-slider"></span>
+                    <span id="segDoctrine" class="pill-option">DOCTRINE</span>
+                    <span id="segInvitations" class="pill-option">INVITATIONS</span>
+                </label>
+                <span id="doctrineOrInvitation" class="sr-only">DOCTRINE</span>
+            </div>
+
+            <div class="user-menu-wrapper">
+                <button type="button" id="userMenuTrigger" class="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">
+                    <span class="hamburger-box">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </span>
+                </button>
+
+                <div id="userMenuDropdown" class="user-menu-dropdown" role="menu">
+                    <button type="button" id="homeButton" class="menu-item" role="menuitem">
+                        <span class="menu-icon">⌂</span>
+                        <span>Home</span>
+                    </button>
+                    <button type="button" id="themeToggleBtn" class="menu-item" role="menuitem">
+                        <span id="themeToggleIcon" class="menu-icon">🌙</span>
+                        <span id="themeToggleLabel">Dark Mode</span>
+                    </button>
+                    <button type="button" id="addNew" class="menu-item" role="menuitem">
+                        <span class="menu-icon">+</span>
+                        <span>Add New</span>
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button type="button" id="authActionBtn" class="menu-item" role="menuitem">
+                        <span id="authActionIcon" class="menu-icon">🔑</span>
+                        <span id="authActionLabel">Sign In</span>
+                    </button>
+                </div>
+            </div>
         </div>
-        <div id="homeButton" class="material-symbols-outlined">home</div>
-        <div id="addNew">Add New</div>
-    </div>
-    <button id="mobileFilterToggle">Topics
-    </button>
-    
-    <div id="pageContent">
-        <div id="sidebar" class="mobileHidden">
+    </nav>
+
+<div id="pageContent">
+    <!-- Left-edge drawer wrapper (Desktop sideways bookmark + Mobile top bookmark) -->
+    <div id="drawerWrapper" class="drawer-wrapper collapsed">
+        <aside id="sidebar" class="mobileHidden">
             <div class="categoryContainer">
                 <div class="categoryName">The Godhead</div>
                 <div class="topicContainer">
@@ -103,11 +136,17 @@
                     <div class="topic">Law of Chastity</div>
                 </div>
             </div>
-        </div>
-        
-        <div id="listOfQuotes"></div>
+        </aside>
+        <button type="button" id="mobileFilterToggle" class="topics-bookmark" aria-expanded="false">
+            Topics
+        </button>
     </div>
 
+    <main id="quotes">
+        <div id="listOfQuotes"></div>
+    </main>
+</div>
+    
     <div id="logInDiv" class="logInDiv hidden">
         <svg style="display:none;">
             <filter id="glass-distortion">
