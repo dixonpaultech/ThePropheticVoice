@@ -304,7 +304,7 @@ statusMessage.innerText = "⏳ Connecting to autofill server...";
 statusMessage.style.color = "#d97706";
 addLink.disabled = true;
 try {
-const htmlData = await fetchWithRetry('https://conference-proxy.onrender.com', {
+const htmlData = await fetchWithRetry('https://conference-proxy.onrender.com/api/fetch-talk', {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
 body: JSON.stringify({ url: url })
@@ -377,6 +377,6 @@ console.error('Error initializing add page:', error);
 });
 // Silent warmup ping for Render backend
 window.addEventListener('DOMContentLoaded', () => {
-fetch('https://conference-proxy.onrender.com', { method: 'POST', body: JSON.stringify({}) })
+fetch('https://conference-proxy.onrender.com/api/fetch-talk', { method: 'POST', body: JSON.stringify({}) })
 .catch(() => {});
 });

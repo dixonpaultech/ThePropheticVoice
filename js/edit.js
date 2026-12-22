@@ -522,7 +522,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             try {
                 // 2. Call the fetch function with an extended timeout/retry strategy
-                const htmlData = await fetchWithRetry('https://conference-proxy.onrender.com', {
+                const htmlData = await fetchWithRetry('https://conference-proxy.onrender.com/api/fetch-talk', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url: url })
