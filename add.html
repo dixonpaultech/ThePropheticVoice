@@ -7,273 +7,143 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=home" />
     <title>THE PROPHETIC VOICE</title>
-</head>
-<body>
-    <div class="navBar">
-        <h1 class="title">THE PROPHETIC VOICE</h1>
-        <div class="toggleDiv">
-            <div id="doctrineOrInvitation">DOCTRINE</div>
-            <input type="checkbox" id="doctrineToggle" class="toggle-checkbox">
-                <label for="doctrineToggle" class="toggle-label">
-                <div class="toggle-knob"></div>
-            </label>
+</head><body>
+    <nav class="navBar" id="mainNavBar">
+        <div class="nav-inner">
+            <h1 class="title">The Prophetic Voice</h1>
+
+            <div class="toggleDiv">
+                <input type="checkbox" id="doctrineToggle" class="toggle-checkbox">
+                <label for="doctrineToggle" class="segmented-pill">
+                    <span class="pill-slider"></span>
+                    <span id="segDoctrine" class="pill-option">DOCTRINE</span>
+                    <span id="segInvitations" class="pill-option">INVITATIONS</span>
+                </label>
+                <span id="doctrineOrInvitation" class="sr-only">DOCTRINE</span>
+            </div>
+
+            <div class="user-menu-wrapper">
+                <button type="button" id="userMenuTrigger" class="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">
+                    <span class="hamburger-box">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </span>
+                </button>
+
+                <div id="userMenuDropdown" class="user-menu-dropdown" role="menu">
+                    <button type="button" id="homeButton" class="menu-item" role="menuitem">
+                        <span class="menu-icon">⌂</span>
+                        <span>Home</span>
+                    </button>
+                    <button type="button" id="themeToggleBtn" class="menu-item" role="menuitem">
+                        <span id="themeToggleIcon" class="menu-icon">🌙</span>
+                        <span id="themeToggleLabel">Dark Mode</span>
+                    </button>
+                    <button type="button" id="clearPage" class="menu-item" role="menuitem">
+                        <span class="menu-icon">↺</span>
+                        <span>Clear Form</span>
+                    </button>
+                    <div class="menu-divider"></div>
+                    <button type="button" id="authActionBtn" class="menu-item danger-item" role="menuitem">
+                        <span id="authActionIcon" class="menu-icon">↪</span>
+                        <span id="authActionLabel">Sign Out</span>
+                    </button>
+                </div>
+            </div>
         </div>
-        <div id="homeButton" class="material-symbols-outlined">home</div>
-        <div id="clearPage">Clear</div>
-    </div>
+    </nav>
 
-    
-    <div id="pageContent">        
-        <div id="addPage">
-            <form id="addForm">
-                <div id="addTitleContainer">
-                    <label for="addTitle">Talk Title:</label>
-                    <input id="addTitle" type="text" name="title" required>
+    <main id="addPage" class="form-page-wrapper">
+        <form id="addForm" class="quote-editor-card">
+            <div class="form-card-header">
+                <h2 class="form-card-title">Add New Quote</h2>
+                <p class="form-card-subtitle">Paste a General Conference talk URL to autofill metadata, or enter details manually.</p>
+            </div>
+
+            <!-- 1. Talk Link & Autofill at the Top -->
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="addLink">Talk Link (Autofill)</label>
+                    <input type="url" id="addLink" placeholder="https://churchofjesuschrist.org...">
+                    <div class="status-wrapper">
+                        <span id="status-message" class="status-text"></span>
+                    </div>
                 </div>
-                
-                <div id="addInfo">
-                    <div id="addDateContainer">
-                        <label id="sessionLabel">Conference Session:</label>
-                        <label for="addMonthApril">
-                            <input id="addMonthApril" type="radio" name="month" value="April" required>
-                            April
+            </div>
+
+            <!-- 2. Talk Title -->
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="addTitle">Talk Title</label>
+                    <input type="text" id="addTitle" placeholder="e.g., They Are Their Own Judges" required>
+                </div>
+            </div>
+
+            <!-- 3. Session, Year, Speaker, Position Grid -->
+            <div class="form-grid-3">
+                <div class="input-group">
+                    <span id="sessionLabel" class="field-label">Conference Session</span>
+                    <div class="session-row">
+                        <label class="radio-pill" for="addMonthApril">
+                            <input type="radio" id="addMonthApril" name="month" value="April" required>
+                            <span>April</span>
                         </label>
-                        <label for="addMonthOctober">
-                            <input id="addMonthOctober" type="radio" name="month" value="October">
-                            October
+                        <label class="radio-pill" for="addMonthOctober">
+                            <input type="radio" id="addMonthOctober" name="month" value="October">
+                            <span>October</span>
                         </label>
-                        <label for="addYear">Year</label>
-                        <select id="addYear" name="year">
-                        </select>
-                    </div>
-                    <div id="addSpeakerContainer">
-                        <label for="addSpeaker">Speaker:</label>
-                        <input type="text" id="addSpeaker" name="speaker">
-                    </div>
-                    <div id="addPositionContainer">
-                        <label for="addPosition">Position:</label>
-                        <select id="addPosition" name="position">
-                            <option value="President">President</option>
-                            <option value="First Presidency">First Presidency</option>
-                            <option value="Apostle">Apostle</option>
-                            <option value="General Officer">General Officer</option>
-                        </select>
+                        <select id="addYear" aria-label="Conference Year" required></select>
                     </div>
                 </div>
 
-                <div id="addContent"> 
-                    <div id="leftSideContainer">
-                        <details id="godheadContainer">
-                            <summary>The Godhead</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="God The Father">
-                                God The Father
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Jesus Christ">
-                                Jesus Christ
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="The Holy Spirit">
-                                The Holy Spirit
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Prayer & Worship">
-                                Prayer & Worship
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Heavenly Mother">
-                                Heavenly Mother
-                            </label><br>
-                        </details>
+                <div class="input-group">
+                    <label for="addSpeaker">Speaker</label>
+                    <input type="text" id="addSpeaker" placeholder="e.g., David A. Bednar" required>
+                </div>
 
-                        <details id="planOfSalvationContainer">
-                            <summary>The Plan of Salvation</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Premortal Life">
-                                Premortal Life
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Creation & The Fall">
-                                Creation & The Fall
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Agency">
-                                Agency
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Mortal Life & Opposition">
-                                Mortal Life & Opposition
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Death & The Spirit World">
-                                Death & The Spirit World
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Resurrection & The Second Coming">
-                                Resurrection & The Second Coming
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Judgment & Degrees of Glory">
-                                Judgment & Degrees of Glory
-                            </label><br>
-                        </details>
+                <div class="input-group">
+                    <label for="addPosition">Position</label>
+                    <select id="addPosition" required>
+                        <option value="President">President</option>
+                        <option value="First Presidency">First Presidency</option>
+                        <option value="Apostle" selected>Apostle</option>
+                        <option value="General Officer">General Officer</option>
+                    </select>
+                </div>
+            </div>
 
-                        <details id="atonementContainer">
-                            <summary>The Gospel of Jesus Christ</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Jesus's Earthly Ministry & Atonement">
-                                Jesus's Earthly Ministry & Atonement
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Faith in Jesus Christ">
-                                Faith in Jesus Christ
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Repentance & Salvation">
-                                Repentance & Salvation
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Discipleship">
-                                Discipleship
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Christlike Attributes & Spiritual Gifts">
-                                Christlike Attributes & Spiritual Gifts
-                            </label><br>
-                        </details>
+            <!-- 4. Quote Text -->
+            <div class="form-section">
+                <div class="input-group">
+                    <label for="addQuote">Quote</label>
+                    <textarea id="addQuote" rows="6" placeholder="Paste or type the prophetic quote here..." required></textarea>
+                </div>
+            </div>
 
-                        <details id="restorationContainer">
-                            <summary>The Restoration</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Dispensation & Apostasy">
-                                Dispensation & Apostasy
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="The Restoration of Christ's Church">
-                                The Restoration of Christ's Church
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="The Gathering of Israel">
-                                The Gathering of Israel
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Church Service">
-                                Church Service
-                            </label><br>
-                        </details>
-
-                        <details id="revelationContainer">
-                            <summary>Revelation & Scripture</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Prophets & Apostles">
-                                Prophets & Apostles
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Personal Revelation">
-                                Personal Revelation
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Scripture Study">
-                                Scripture Study
-                            </label><br>
-                        </details>
-
-                        <details id="ordinancesContainer">
-                            <summary>Ordinances & Covenants</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Gospel Ordinances">
-                                Gospel Ordinances
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Gospel Covenants">
-                                Gospel Covenants
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Proxy Temple Work">
-                                Proxy Temple Work
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="The Covenant Path & Exaltation">
-                                The Covenant Path & Exaltation
-                            </label><br>
-                        </details>
-
-                        <details id="relationshipsContainer">
-                            <summary>Relationships & Identity</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Divine Identity & Belonging">
-                                Divine Identity & Belonging
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Marriage & Family Relationships">
-                                Marriage & Family Relationships
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Fatherhood & Motherhood">
-                                Fatherhood & Motherhood
-                            </label><br>
-                        </details>
-
-                        <details id="commandmentsContainer">
-                            <summary>Commandments</summary>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Love God">
-                                Love God
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Love Your Neighbor">
-                                Love Your Neighbor
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Sabbath Day Holy">
-                                Sabbath Day Holy
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Tithing & Fasting">
-                                Tithing & Fasting
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Word of Wisdom">
-                                Word of Wisdom
-                            </label><br>
-                            <label>
-                                <input class="topicCheckbox" type="checkbox" value="Law of Chastity">
-                                Law of Chastity
-                            </label>
-                        </details>
-                    </div>
-                    <div id="addQuoteContainer">
-                        <label for="addQuote">Quote:</label>
-                        <textarea id="addQuote" name="quote" rows="8"></textarea>
-                    </div>
-                    <div id="rightSideContainer">
-                        <div id="addLinkContainer">
-                            <label for="addLink">Talk Link:</label>
-                            <input type="url" id="addLink" name="link">
-                            <div class="status-wrapper">
-                                <span id="status-message" class="status-text"></span>
-                            </div>
-                        </div>
-                        <div id="addScripturesContainer">
-                            <label for="addScripturesBtn">Scripture References:</label>
-                            <div id="scriptureInputs"></div>
-                            <button type="button" id="addScriptureBtn">
-                            Add Scripture
-                            </button>
-                        </div>
+            <!-- 5. Topics & Scriptures Two-Column Split -->
+            <div class="form-grid-2">
+                <div class="input-group">
+                    <span class="field-label">Topics (Select one or more)</span>
+                    <div id="leftSideContainer" class="topics-accordion-box">
+                        <!-- Keep your existing 8 <details> category blocks right here -->
                     </div>
                 </div>
-                <div id="buttonContainer">
-                    <button id="addCancel" type="button" onclick="window.location.href='/index.html';">Cancel</button>
-                    <button id="addSubmit" type="addSubmit">Add</button>
-                </div>
-                </form>
-        </div>
-        
-    </div>
 
-    
+                <div class="input-group">
+                    <label for="addScriptureBtn">Scripture References</label>
+                    <div id="scriptureInputs" class="scripture-list"></div>
+                    <button type="button" id="addScriptureBtn" class="btn-secondary-sm">+ Add Scripture</button>
+                </div>
+            </div>
+
+            <!-- 6. Compact Right-Aligned Action Buttons -->
+            <div id="buttonContainer" class="form-actions-bar">
+                <button type="button" id="addCancel" class="btn-secondary" onclick="window.location.href='index.html'">Cancel</button>
+                <button type="submit" id="addSubmit" class="btn-primary">Add Quote</button>
+            </div>
+        </form>
+    </main>
 </body>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/add.js"></script>

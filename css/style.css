@@ -680,6 +680,302 @@ font-size: 1.5rem;
     transform: scale(0.97);
 }
 
+.form-page-wrapper {
+    max-width: 860px;
+    margin: 2rem auto 3.5rem;
+    padding: 0 1.25rem;
+}
+
+.quote-editor-card {
+    background-color: var(--light-bg);
+    border: 1.5px solid var(--main-shadow);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.form-card-header {
+    border-bottom: 1.5px solid var(--main-shadow);
+    padding-bottom: 0.85rem;
+}
+
+.form-card-title {
+    margin: 0;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--dark-green);
+}
+
+.form-card-subtitle {
+    margin: 0.25rem 0 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92rem;
+    color: var(--brown-text);
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.field-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Inputs & Textareas (16px prevents iOS zoom) */
+.quote-editor-card input[type="text"],
+.quote-editor-card input[type="url"],
+.quote-editor-card select,
+.quote-editor-card textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    font-size: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background-color: var(--main-bg);
+    border: 1.5px solid var(--brown-text);
+    border-radius: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quote-editor-card textarea {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    min-height: 145px;
+    resize: vertical;
+}
+
+.quote-editor-card input:focus,
+.quote-editor-card select:focus,
+.quote-editor-card textarea:focus {
+    outline: none;
+    border-color: var(--dark-green);
+    box-shadow: 0 0 0 3px var(--lighter-green);
+}
+
+/* April / October Radio Pills + Year */
+.session-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.radio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    background-color: var(--main-bg);
+    border: 1.5px solid var(--brown-text);
+    border-radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.radio-pill:has(input:checked) {
+    background-color: var(--lighter-green);
+    border-color: var(--dark-green);
+    color: var(--dark-green);
+}
+
+.session-row select {
+    flex: 1;
+    min-width: 90px;
+}
+
+/* Topics Accordion Box */
+.topics-accordion-box {
+    max-height: 270px;
+    overflow-y: auto;
+    background-color: var(--main-bg);
+    border: 1.5px solid var(--brown-text);
+    border-radius: 10px;
+    padding: 0.35rem 0.65rem;
+}
+
+.topics-accordion-box details {
+    border-bottom: 1px solid var(--main-shadow);
+    padding: 0.45rem 0;
+}
+
+.topics-accordion-box details:last-child {
+    border-bottom: none;
+}
+
+.topics-accordion-box summary {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 0.25rem 0;
+}
+
+.topics-accordion-box summary:hover {
+    color: var(--dark-green);
+}
+
+.topics-accordion-box details label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.topics-accordion-box details label:hover {
+    background-color: var(--lighter-green);
+    color: var(--dark-green);
+}
+
+/* Scriptures List */
+.scripture-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.btn-secondary-sm {
+    align-self: flex-start;
+    min-height: 38px;
+    padding: 0.4rem 0.9rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--dark-green);
+    background-color: var(--lighter-green);
+    color: var(--dark-green);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.btn-secondary-sm:active {
+    transform: scale(0.96);
+}
+
+.status-wrapper {
+    min-height: 20px;
+}
+
+.status-text {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Bottom Form Actions */
+.form-actions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.85rem;
+    border-top: 1.5px solid var(--main-shadow);
+    padding-top: 1.25rem;
+    margin-top: 0.25rem;
+}
+
+.btn-primary {
+    min-height: 46px;
+    padding: 0.65rem 1.75rem;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--dark-green);
+    color: var(--light-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+                0 8px 20px -6px rgba(47, 104, 62, 0.45);
+    transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.93;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-secondary {
+    min-height: 46px;
+    padding: 0.65rem 1.35rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--brown-text);
+    background-color: var(--main-bg);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+}
+
+.btn-secondary:hover {
+    border-color: var(--dark-green);
+    color: var(--dark-green);
+}
+
+.btn-secondary:active {
+    transform: scale(0.97);
+}
+
+.btn-danger {
+    min-height: 46px;
+    padding: 0.65rem 1.35rem;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--red);
+    color: var(--light-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-right: auto;
+    transition: opacity 0.2s ease, transform 0.08s ease;
+}
+
+.btn-danger:hover {
+    opacity: 0.92;
+}
+
+.btn-danger:active {
+    transform: scale(0.97);
+}
+
+
+
+
 @keyframes errorShake {
     0%, 100% { transform: translateX(0); }
     20%, 60% { transform: translateX(-6px); }
@@ -1080,6 +1376,29 @@ margin: 0 auto;
     .talk-link-btn, .edit-quote-btn {
         justify-content: center;
         text-align: center;
+    }
+
+    
+    .form-page-wrapper {
+        margin: 1rem auto 2.5rem;
+        padding: 0 0.85rem;
+    }
+
+    .quote-editor-card {
+        padding: 1.35rem 1.15rem;
+    }
+
+    .form-grid-3,
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions-bar {
+        flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+        flex: 1;
     }
 }
 .hidden {
