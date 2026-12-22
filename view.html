@@ -178,33 +178,45 @@
         </form>
     </div>
 
-    <div id="quoteModal" class="modal hidden">
+    <div id="quoteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modalContent">
-            <div id="modalClose">✕</div>
-            <h2 id="modalTitle"></h2>
-            <div id="modalTopic"></div>
-            <div id="modalType"></div>
+            <div class="modal-header-bar">
+                <span id="modalType" class="modalType doctrine">DOCTRINE</span>
+                <button type="button" id="modalClose" aria-label="Close modal">✕</button>
+            </div>
+
+            <h2 id="modalTitle">Talk Title</h2>
+            <div id="modalTopic">Topic Name</div>
+
             <div class="modalInfo">
-                <div id="modalDate"></div>
-                <div id="modalSpeaker"></div>
-                <div id="modalPosition"></div>
+                <span id="modalDate">April 2026</span>
+                <span class="meta-dot">•</span>
+                <span id="modalSpeaker">Speaker Name</span>
+                <span class="meta-dot">•</span>
+                <span id="modalPosition">Position</span>
             </div>
-            <div id="modalQuote"></div>
-            <div id="modalLinksContainer">
-                <div class="modalLinks">
-                    <h3>Scriptures</h3>
-                    <div id="modalScriptures"></div>
-                </div>
-                <div class="modalLinks">
-                    <h3>Talk Link</h3>
-                    <a id="modalLink" target="_blank"></a>
-                </div>
+
+            <div class="modal-quote-body">
+                <span class="modal-quote-mark">“</span>
+                <div id="modalQuote">Quote text goes here...</div>
             </div>
-            <div class="modalButtons">
-                <button id="modalEdit">Edit</button>
+
+            <!-- Scriptures & Full Talk Link -->
+            <div class="modal-footer-meta">
+                <div id="modalScriptures" class="scripture-chips"></div>
+
+                <div class="modal-actions-row">
+                    <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer" class="talk-link-btn">
+                        Read Full Talk on ChurchofJesusChrist.org ↗
+                    </a>
+                    <button type="button" id="modalEdit" class="edit-quote-btn">
+                        ✎ Edit Quote
+                    </button>
+                </div>
             </div>
         </div>
     </div>
+
     
 </body>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

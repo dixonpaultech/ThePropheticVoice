@@ -123,7 +123,8 @@ class Quote {
 
         // link
         modalLink.href = this.link;
-        modalLink.textContent = this.link;
+        modalLink.textContent = this.link ? "Read Full Talk on ChurchofJesusChrist.org ↗" : "";
+        modalLink.style.display = this.link ? "inline-flex" : "none";
         modalType.textContent = this.doctrine
             ? "INVITATION"
             : "DOCTRINE";
