@@ -137,28 +137,58 @@ async function fetchWithRetry(resource, options = {}, retries = 3) {
 }
 
 function extractMetadata(doc) {
-    const rawTitle = doc.querySelector('title')?.innerText || '';
-    const cleanTitle = rawTitle.split('|')[0].split('-')[0].trim();
+    // ---- 1. TALK TITLE ----
+    const rawTitle = doc.querySelector('title')?.innerText || doc.querySelector('h1')?.innerText || '';
+    const cleanTitle = rawTitle.split('|')[0].split(' - ')[0].trim();
     addTitle.value = cleanTitle;
 
-    const jsonLdScript = doc.querySelector('script[type="application/ld+json"][data-react-helmet="true"]');
-    if (jsonLdScript) {
-        const schema = JSON.parse(jsonLdScript.textContent);
-        const speakerName = schema.mainEntity?.author?.name || '';
-        addSpeaker.value = speakerName;
-
-        const publishDateStr = schema.datePublished;
-        if (publishDateStr) {
-            const dateObj = new Date(publishDateStr);
-            addYear.value = dateObj.getFullYear();
-            const month = dateObj.getMonth(); 
-            (month === 3 || month === 4) ? addMonthApril.checked = true : addMonthOctober.checked = true;
+    // ---- 2. YEAR & MONTH FROM URL FIRST (Most reliable) ----
+    const urlMatch = addLink.value.match(/\/general-conference\/(\d{4})\/(04|10)\//);
+    if (urlMatch) {
+        addYear.value = urlMatch[1];
+        if (urlMatch[2] === '04') {
+            addMonthApril.checked = true;
+        } else {
+            addMonthOctober.checked = true;
         }
     }
 
-    const roleElement = doc.querySelector('.author-role');
+    // ---- 3. SPEAKER & FALLBACK DATE FROM ALL JSON-LD SCRIPTS ----
+    let speakerFound = false;
+    const jsonLdScripts = doc.querySelectorAll('script[type="application/ld+json"]');
+    for (const script of jsonLdScripts) {
+        try {
+            const schema = JSON.parse(script.textContent);
+            const authorObj = schema.mainEntity?.author || schema.author;
+            const speakerName = Array.isArray(authorObj) ? authorObj[0]?.name : authorObj?.name;
+
+            if (speakerName) {
+                addSpeaker.value = speakerName.replace(/^By\s+/i, '').trim();
+                speakerFound = true;
+            }
+
+            if (!urlMatch && schema.datePublished) {
+                const dateObj = new Date(schema.datePublished);
+                addYear.value = dateObj.getUTCFullYear();
+                const month = dateObj.getUTCMonth();
+                (month === 3 || month === 4) ? addMonthApril.checked = true : addMonthOctober.checked = true;
+            }
+        } catch (e) {
+            // Skip malformed JSON-LD blocks
+        }
+    }
+
+    // Fallback speaker selector if JSON-LD didn't have author
+    if (!speakerFound) {
+        const authorEl = doc.querySelector('.author-name, [class*="author"] p:first-child, byline');
+        if (authorEl) {
+            addSpeaker.value = authorEl.textContent.replace(/^By\s+/i, '').trim();
+        }
+    }
+
+    // ---- 4. SPEAKER POSITION ----
+    const roleElement = doc.querySelector('.author-role, [class*="author-role"], [class*="role"]');
     let positionValue = 'General Officer';
-    addPosition.value = positionValue;
     if (roleElement) {
         const roleText = roleElement.textContent.toLowerCase();
         if (roleText.includes('president of the church')) {
@@ -168,8 +198,8 @@ function extractMetadata(doc) {
         } else if (roleText.includes('apostle') || roleText.includes('apostles') || roleText.includes('twelve')) {
             positionValue = 'Apostle';
         }
-        addPosition.value = positionValue;
     }
+    addPosition.value = positionValue;
 }
 
 async function handleSubmit(event) {
