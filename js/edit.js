@@ -1,5 +1,5 @@
 const { createClient } = supabase;
-const supabaseUrl = "https://supabase.co";
+const supabaseUrl = "https://ytdkhxvrclhobqfkgiet.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0ZGtoeHZyY2xob2JxZmtnaWV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyNTQyNDUsImV4cCI6MjA5MzgzMDI0NX0.AxLFK7VzwsueyB_1LXoYipGXb914JeaoVuD2wFZF8NY";
 const supabaseClient = createClient(supabaseUrl, supabaseAnonKey);
 let user;
