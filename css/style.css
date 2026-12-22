@@ -450,7 +450,6 @@ body {
     line-height: 1.55;
     color: var(--text-main);
     margin-bottom: 0.5rem;
-    border-bottom: 1.5px solid var(--main-shadow);
     display: -webkit-box;
     -webkit-line-clamp: 9;
     -webkit-box-orient: vertical;
@@ -465,6 +464,9 @@ width: 100%;
 align-items: center;
 font-weight: 700;
 color: var(--text-main);
+margin-top: auto;
+border-top: 1.5px solid var(--main-shadow); 
+padding-top: 0.75rem;
 }
 .quoteTitle {
 font-size: 1.35rem;
@@ -477,6 +479,233 @@ font-weight: 700;
 font-size: 1.5rem;
 }
 
+
+.home-main {
+    max-width: 1020px;
+    margin: 2.25rem auto 3.5rem;
+    padding: 0 1.5rem;
+}
+
+.home-subtitle {
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--brown-text);
+    margin: 0 0 1.75rem 0;
+}
+
+#categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.category {
+    background-color: var(--light-bg);
+    border: 1.5px solid var(--main-shadow);
+    border-radius: 1rem;
+    padding: 1.85rem 1.5rem;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 104px;
+    transition: transform 0.2s var(--ease-premium),
+                background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    background-color: var(--dark-green);
+    color: var(--light-bg);
+    border-color: var(--dark-green);
+    box-shadow: 0 10px 22px -6px rgba(47, 104, 62, 0.35);
+}
+
+.category:active {
+    transform: scale(0.97);
+}
+
+/* ========================
+   SOLID HIGH-CONTRAST LOGIN MODAL
+   ======================== */
+.logInDiv {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(46, 35, 28, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    animation: modalFadeIn 0.2s ease forwards;
+}
+
+.logInDiv.hidden {
+    display: none !important;
+}
+
+.logInForm {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--light-bg);
+    color: var(--text-main);
+    border: 1.5px solid var(--main-shadow);
+    border-radius: 1.25rem;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 20px 45px -10px rgba(46, 35, 28, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    animation: modalPopIn 0.28s var(--ease-spring) forwards;
+}
+
+.modal-heading {
+    margin: 0;
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--dark-green);
+}
+
+.modal-subtext {
+    margin: -0.5rem 0 0.25rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92rem;
+    color: var(--brown-text);
+}
+
+#logInCancel {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--main-shadow);
+    background-color: var(--main-bg);
+    color: var(--text-main);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#logInCancel:hover {
+    background-color: rgba(171, 93, 87, 0.15);
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    text-align: left;
+}
+
+.input-group label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.logInInput {
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    font-size: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background-color: var(--main-bg);
+    border: 1.5px solid var(--brown-text);
+    border-radius: 10px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.logInInput:focus {
+    outline: none;
+    border-color: var(--dark-green);
+    box-shadow: 0 0 0 3px var(--lighter-green);
+}
+
+#logInError {
+    background-color: rgba(171, 93, 87, 0.14);
+    border: 1px solid var(--red);
+    color: var(--red);
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#logInError.hidden {
+    display: none !important;
+}
+
+.logInSubmit {
+    min-height: 46px;
+    margin-top: 0.35rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--dark-green);
+    color: var(--light-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+                0 8px 20px -6px rgba(47, 104, 62, 0.45);
+    transition: transform 0.08s ease, opacity 0.2s ease;
+}
+
+.logInSubmit:hover {
+    opacity: 0.93;
+}
+
+.logInSubmit:active {
+    transform: scale(0.97);
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+    animation: errorShake 0.35s ease;
+}
+
+@media (max-width: 768px) {
+    .home-main {
+        margin: 1.5rem auto 2.5rem;
+    }
+
+    #categories {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .category {
+        min-height: 78px;
+        padding: 1.25rem 1rem;
+        font-size: 1.3rem;
+    }
+}
 
 .modal {
     position: fixed;
