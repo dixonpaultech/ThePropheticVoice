@@ -603,6 +603,7 @@ font-size: 1.5rem;
     align-items: center;
     gap: 0.6rem;
     padding: 0.65rem 1rem;
+    justify-content: center;
     background-color: var(--main-bg);
     border: 1px solid var(--main-shadow);
     border-radius: 10px;
