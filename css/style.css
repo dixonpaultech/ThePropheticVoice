@@ -306,6 +306,12 @@ body {
     box-shadow: 4px 0 18px -6px rgba(46, 35, 28, 0.25);
 }
 
+.sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
 /* Sideways Bookmark Tab on Desktop */
 .topics-bookmark {
     writing-mode: vertical-rl;
@@ -442,7 +448,7 @@ body {
     font-size: 1.08rem;
     line-height: 1.55;
     color: var(--text-main);
-    padding-bottom: 0.85rem;
+    margin-bottom: 0.5rem;
     border-bottom: 1.5px solid var(--main-shadow);
     display: -webkit-box;
     -webkit-line-clamp: 9;
@@ -476,7 +482,6 @@ MOBILE PULL-DOWN DRAWER
 .navBar {
 border-bottom-color: var(--dark-green);
 padding: 0.75rem 1rem;
-padding-top: 4rem;
 }
 .nav-inner {
 flex-wrap: wrap;
@@ -496,7 +501,7 @@ width: 250px;
 }
 /* Remove green bottom border when mobile drawer is open so green border pulls down with drawer */
 .navBar.sidebar-open {
-border-bottom-color: transparent;
+border-bottom-color: transparent !important;
 }
 #pageContent {
 flex-direction: column;
@@ -511,23 +516,28 @@ align-items: center;
 transform: none !important;
 }
 #sidebar {
-    display: grid !important; /* Overrides display: none so it can animate */
+    display: grid !important;
     grid-template-rows: 1fr;
     width: 100%;
     max-height: 55vh;
     padding: 0;
     border-right: none;
-    border-top: 2px solid var(--dark-green);
+    border-top: none; /* No double line at top */
     border-bottom: 2px solid var(--dark-green);
     box-shadow: none;
     overflow: hidden;
-    transition: grid-template-rows 0.35s var(--ease-premium),
-                border-color 0.25s ease;
+    transition: grid-template-rows 0.35s var(--ease-premium);
 }
 #sidebar.mobileHidden {
     grid-template-rows: 0fr;
-    border-top-color: transparent;
-    border-bottom-color: transparent;
+    /* Keep bottom border visible so the green line stays right above the Topics bookmark */
+    border-bottom: 2px solid var(--dark-green);
+}
+#sidebar.mobileHidden .sidebar-inner {
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    pointer-events: none;
 }
 .sidebar-inner {
         min-height: 0;
@@ -536,11 +546,12 @@ transform: none !important;
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
+        transition: padding 0.35s var(--ease-premium), opacity 0.25s ease;
 }
 /* Horizontal Hanging Bookmark on Mobile */
 .topics-bookmark {
 writing-mode: horizontal-tb;
-margin-top: -1px;
+margin-top: 0px;
 padding: 0.35rem 2.25rem;
 border-radius: 0 0 14px 14px;
 box-shadow: 0 4px 10px -2px rgba(46, 35, 28, 0.3);
